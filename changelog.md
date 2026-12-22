@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-22
+
+### Ajouté
+
+- **Normalisation des noms de rue** - `œ` est assimilé à `oe`
+
 ## 2026-11-18
 
 ### Ajouté
