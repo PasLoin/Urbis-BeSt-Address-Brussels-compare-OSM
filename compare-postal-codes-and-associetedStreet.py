@@ -112,7 +112,7 @@ _SEARCH_RADIUS_DEG = 0.00045  # ~50m à Bruxelles
 def normalize(s):
     if not s:
         return ''
-    s = s.strip().lower()
+    s = s.strip().lower().replace('œ', 'oe')
     s = unicodedata.normalize('NFD', s)
     s = ''.join(c for c in s if unicodedata.category(c) != 'Mn')
     s = ' '.join(s.split())
