@@ -24,15 +24,18 @@ MAX_MATCH_DIST_M = 500
 
 def normalize(s):
     if not s: return ''
-    s = s.strip().lower()
+    s = s.strip().lower().replace('œ', 'oe')
     s = unicodedata.normalize('NFD', s)
     s = ''.join(c for c in s if unicodedata.category(c) != 'Mn')
     s = ' '.join(s.split())
     return s
 
+def normalize_street(s):
+    return ' '.join(normalize(s).replace('-', ' ').split())
+
 def split_bilingual(s):
-    s = normalize(s)
-    return [p for p in re.split(r' [-\u2013\u2014] ', s) if p]
+    parts = re.split(r' [-\u2013\u2014] ', normalize(s))
+    return [p for p in map(normalize_street, parts) if p]
 
 STREET_NAME_TAGS = [
     'name', 'alt_name', 'alt_name:fr', 'alt_name:nl',
@@ -201,8 +204,8 @@ def get_status(streetfr, streetnl, nbr, osm_addrs, verified_absent, alias_map,
     if not nbr: return 'missing'
     nbr_n = normalize(nbr)
     base = set()
-    if streetfr: base.add(normalize(streetfr))
-    if streetnl: base.add(normalize(streetnl))
+    if streetfr: base.add(normalize_street(streetfr))
+    if streetnl: base.add(normalize_street(streetnl))
     expanded = set(base)
     for s in base:
         expanded.update(alias_map.get(s, set()))
@@ -229,7 +232,7 @@ def find_osm_only(gdf, osm_objects, alias_map, boundary=None):
         for col in ('STRNAMEFRE', 'STRNAMEDUT'):
             val = row.get(col)
             if val:
-                n = normalize(val)
+                n = normalize_street(val)
                 streets.add(n)
                 streets.update(alias_map.get(n, set()))
         for s in streets:

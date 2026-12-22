@@ -26,7 +26,7 @@ OUTPUT_FILE  = 'search-index.json'
 def normalize(s):
     if not s:
         return ''
-    s = str(s).strip().lower()
+    s = str(s).strip().lower().replace('œ', 'oe')
     s = unicodedata.normalize('NFD', s)
     s = ''.join(c for c in s if unicodedata.category(c) != 'Mn')
     return ' '.join(s.split())

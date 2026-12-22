@@ -21,6 +21,12 @@ test('normalize retire accents, casse et espaces multiples', () => {
   assert.equal(normalize('  Ch\u00e2teau   d\u2019EAU '), 'chateau d\u2019eau');
 });
 
+test('normalize assimile \u0153 \u00e0 oe et \u00ce \u00e0 i', () => {
+  assert.equal(normalize('Chemin du C\u0153ur Vert'), 'chemin du coeur vert');
+  assert.equal(normalize('\u0152uvre'), 'oeuvre');
+  assert.equal(normalize('Rue de la Petite \u00cele'), 'rue de la petite ile');
+});
+
 test('fuzzyScore classe exact, pr\u00e9fixe, contenu et mots', () => {
   assert.equal(fuzzyScore('rue royale', 'Rue Royale'), 100);
   assert.equal(fuzzyScore('rue roy', 'Rue Royale'), 90);

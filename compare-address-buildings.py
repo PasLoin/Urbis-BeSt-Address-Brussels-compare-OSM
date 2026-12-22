@@ -60,7 +60,7 @@ CATEGORY_LABELS = {
 def normalize(s):
     if not s:
         return ''
-    s = str(s).strip().lower()
+    s = str(s).strip().lower().replace('œ', 'oe')
     s = unicodedata.normalize('NFD', s)
     s = ''.join(c for c in s if unicodedata.category(c) != 'Mn')
     return ' '.join(s.split())
@@ -70,9 +70,13 @@ def norm_nbr(s):
     return re.sub(r'\s+', '', normalize(s))
 
 
+def normalize_street(s):
+    return ' '.join(normalize(s).replace('-', ' ').split())
+
+
 def split_bilingual(s):
-    s = normalize(s)
-    return [p for p in re.split(r' [-\u2013\u2014] ', s) if p]
+    parts = re.split(r' [-\u2013\u2014] ', normalize(s))
+    return [p for p in map(normalize_street, parts) if p]
 
 
 def nat_key(s):

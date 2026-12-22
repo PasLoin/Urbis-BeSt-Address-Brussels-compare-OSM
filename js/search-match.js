@@ -3,6 +3,7 @@ import { escapeHtml } from './html.js';
 export function normalize(s) {
   if (!s) return '';
   return s.toLowerCase().trim()
+    .replace(/œ/g, 'oe')
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .replace(/\s+/g, ' ');
 }
